@@ -55,7 +55,8 @@ def serve():
         "--max-model-len", "16384",            # smaller cap = more KV room for batching
         "--gpu-memory-utilization", "0.92",
         "--async-scheduling",
-        # Levers to try on run 2 (see README): --kv-cache-dtype fp8, --enable-prefix-caching, speculative decoding
+        "--kv-cache-dtype", "fp8",            # run 2: 8-bit KV cache, ~2x room for active conversations
+        # Next levers (see README): speculative decoding, H200. Remove the fp8 line above to reproduce run 1.
     ]
     print(" ".join(c if c != os.environ["VLLM_API_KEY"] else "***" for c in cmd))
     subprocess.Popen(cmd)
