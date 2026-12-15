@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+.venv/
+venv/
+
+# Secrets: never commit keys or Modal/HF credentials
+.env
+*.env
+.modal.toml
+*.key
+key
+*secret*
+
+# OS
+.DS_Store
